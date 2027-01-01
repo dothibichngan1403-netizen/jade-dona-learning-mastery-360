@@ -60,6 +60,7 @@ window.LM360_DATA = (function () {
       nameEn: "Active Recall",
       nameVi: "Truy xuất kiến thức chủ động",
       summary: "Đóng sách và tự trả lời câu hỏi.",
+      tooltip: "Gập sách lại và tự trả lời câu hỏi thay vì đọc đi đọc lại cho thấy quen.",
       primaryBookId: "b1",
       pastelTheme: "mint",
       bestFor: [
@@ -95,6 +96,7 @@ window.LM360_DATA = (function () {
       nameEn: "Spaced Repetition",
       nameVi: "Ôn tập ngắt quãng",
       summary: "Ôn lại theo các khoảng thời gian tăng dần (1-3-7-21 ngày).",
+      tooltip: "Ôn lại đúng lúc sắp quên theo chu kỳ giãn dần để nhớ lâu.",
       primaryBookId: "b5",
       pastelTheme: "teal",
       bestFor: [
@@ -130,6 +132,7 @@ window.LM360_DATA = (function () {
       nameEn: "Feynman Technique",
       nameVi: "Kỹ thuật Feynman",
       summary: "Giải thích kiến thức bằng ngôn ngữ đơn giản.",
+      tooltip: "Giảng lại bằng lời đơn giản nhất — chỗ nào vướng là chỗ chưa hiểu sâu.",
       primaryBookId: "b4",
       pastelTheme: "butter",
       bestFor: [
@@ -165,6 +168,7 @@ window.LM360_DATA = (function () {
       nameEn: "Deliberate Practice",
       nameVi: "Luyện tập có chủ đích",
       summary: "Xác định điểm yếu, luyện tập và tiếp nhận phản hồi.",
+      tooltip: "Khoanh đúng 1 điểm yếu, luyện có đo lường và sửa ngay theo phản hồi.",
       primaryBookId: "b11",
       pastelTheme: "lavender",
       bestFor: [
@@ -201,6 +205,7 @@ window.LM360_DATA = (function () {
       nameEn: "Interleaving",
       nameVi: "Thực hành xen kẽ",
       summary: "Xen kẽ các dạng bài tập hoặc kỹ năng liên quan.",
+      tooltip: "Trộn xen kẽ nhiều dạng tình huống để não học cách chọn đúng giải pháp.",
       primaryBookId: "b3",
       pastelTheme: "mint",
       bestFor: [
@@ -237,6 +242,7 @@ window.LM360_DATA = (function () {
       nameEn: "Mind Mapping",
       nameVi: "Sơ đồ tư duy",
       summary: "Hệ thống hóa kiến thức bằng sơ đồ phân nhánh.",
+      tooltip: "Gom ý chính thành sơ đồ nhánh từ khóa để nhìn trọn bức tranh lớn.",
       primaryBookId: "b8",
       pastelTheme: "butter",
       bestFor: [
@@ -273,6 +279,7 @@ window.LM360_DATA = (function () {
       nameEn: "Deep Work",
       nameVi: "Làm việc và học tập sâu",
       summary: "Tập trung vào một nhiệm vụ, hạn chế gián đoạn.",
+      tooltip: "Khóa mọi xao nhãng, tập trung trọn vẹn cho một nhiệm vụ cốt lõi.",
       primaryBookId: "b21",
       pastelTheme: "teal",
       bestFor: [
@@ -309,6 +316,7 @@ window.LM360_DATA = (function () {
       nameEn: "Zettelkasten",
       nameVi: "Hệ thống ghi chú liên kết",
       summary: "Kết nối các ý tưởng để hình thành tri thức mới.",
+      tooltip: "Nối các thẻ ghi chú ngắn với nhau để biến ý rời rạc thành tri thức mới.",
       primaryBookId: "b9",
       pastelTheme: "lavender",
       bestFor: [
@@ -344,6 +352,7 @@ window.LM360_DATA = (function () {
       nameEn: "Analytical Reading",
       nameVi: "Đọc sách phân tích",
       summary: "Tìm luận điểm, nguyên lý và lập luận của tác giả.",
+      tooltip: "Bóc tách luận điểm, nguyên lý và bằng chứng thay vì chỉ đọc lướt.",
       primaryBookId: "b16",
       pastelTheme: "teal",
       bestFor: [
@@ -380,6 +389,7 @@ window.LM360_DATA = (function () {
       nameEn: "Dual Coding",
       nameVi: "Mã hóa kép",
       summary: "Kết hợp ngôn từ và hình ảnh.",
+      tooltip: "Ghép từ khóa với sơ đồ/hình ảnh để tăng tốc độ hiểu và ghi nhớ.",
       primaryBookId: "b30",
       pastelTheme: "mint",
       bestFor: [
@@ -415,6 +425,7 @@ window.LM360_DATA = (function () {
       nameEn: "Elaboration",
       nameVi: "Đào sâu kiến thức",
       summary: "Đặt câu hỏi tại sao, như thế nào và liên hệ thực tế.",
+      tooltip: "Liên tục hỏi 'tại sao, như thế nào' và nối thẳng với tình huống thực tế.",
       primaryBookId: "b19",
       pastelTheme: "butter",
       bestFor: [
@@ -451,6 +462,7 @@ window.LM360_DATA = (function () {
       nameEn: "Second Brain",
       nameVi: "Bộ não thứ hai",
       summary: "Thu thập, tổ chức, đúc kết và sử dụng tri thức.",
+      tooltip: "Lưu trữ, phân loại và chắt lọc tri thức để tái sử dụng ngay khi cần.",
       primaryBookId: "b10",
       pastelTheme: "lavender",
       bestFor: [
