@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>JADE_DoNa LEARNING MASTERY 360° — Cần Câu Tri Thức</title>
+  <meta name="description" content="Hệ thống định tuyến phương pháp học tập và đào sâu sách chuyên ngành theo Mô hình 7 tầng thực chiến." />
+  <meta name="theme-color" content="#FAF7F2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mastery 360°" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- HEADER (Không đặt thông tin tác quyền/Zalo theo quy định mục 6) -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <img class="brand-logo" src="./icons/icon-192.png" alt="Logo JADE_DoNa LEARNING MASTERY 360°" width="48" height="48" />
+          <div class="brand-text">
+            <h1 class="brand-title">JADE_DoNa LEARNING MASTERY 360°</h1>
+            <p class="brand-subtitle">Hệ Thống Định Tuyến Phương Pháp Học &amp; Đào Sâu Sách Thực Chiến</p>
+          </div>
+        </div>
+
+        <div class="header-tools no-print" role="toolbar" aria-label="Tiện ích giao diện">
+          <div class="font-control" aria-label="Điều chỉnh cỡ chữ">
+            <button type="button" class="tool-btn" id="btn-font-dec" title="Giảm cỡ chữ" aria-label="Giảm cỡ chữ">A-</button>
+            <span class="font-scale-label" id="font-scale-label">100%</span>
+            <button type="button" class="tool-btn" id="btn-font-inc" title="Tăng cỡ chữ" aria-label="Tăng cỡ chữ">A+</button>
+          </div>
+          <button type="button" class="tool-btn is-active" id="btn-toggle-fx" aria-pressed="true" title="Bật/tắt pháo hoa pastel">✨ Pháo hoa</button>
+          <button type="button" class="tool-btn is-active" id="btn-toggle-sound" aria-pressed="true" title="Bật/tắt âm thanh dịu">🔔 Âm thanh</button>
+          <a class="tool-btn" href="./huong-dan.html" target="_blank" rel="noopener">📖 Hướng dẫn</a>
+          <button type="button" class="tool-btn" id="btn-download-guide" title="Tải file hướng dẫn HTML độc lập">⬇ Tải HDSD</button>
+          <button type="button" class="tool-btn tool-btn--share" id="btn-open-share">📲 Chia sẻ &amp; QR</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <div class="nav-wrap no-print">
+      <nav class="tab-nav" role="tablist" aria-label="4 phân hệ chính">
+        <button type="button" class="tab-btn" role="tab" id="tab-router" aria-controls="panel-router" aria-selected="true" data-tab="router">
+          <span class="tab-num">Bước 1 · Tab 1</span>
+          <span class="tab-label">Định tuyến Cần câu</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="false" data-tab="studio">
+          <span class="tab-num">Bước 2 · Tab 2</span>
+          <span class="tab-label">Xưởng đào sâu 7 tầng</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-library" aria-controls="panel-library" aria-selected="false" data-tab="library">
+          <span class="tab-num">Tra cứu · Tab 3</span>
+          <span class="tab-label">30 Sách &amp; 12 PP</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-journeys" aria-controls="panel-journeys" aria-selected="false" data-tab="journeys">
+          <span class="tab-num">Lưu trữ · Tab 4</span>
+          <span class="tab-label">Hồ sơ hành trình <span class="tab-badge" id="journeys-count-badge">0</span></span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main">
+      <!-- TAB 1: ROUTER -->
+      <section id="panel-router" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-router">
+        <div class="hero-banner">
+          <div class="hero-eyebrow">🎯 Triết lý: Đưa đúng cần câu trước khi đi câu</div>
+          <h2 class="hero-title">Chọn đúng phương pháp học trước khi mở sách chuyên ngành</h2>
+          <p class="hero-desc">
+            Ứng dụng tách rõ <span class="hl hl-mint">sách dạy cách học</span> (cần câu) khỏi
+            <span class="hl hl-butter">sách chuyên ngành</span> (con cá).
+            Bạn chỉ cần nhập ngành nghề và kỹ năng cần giải quyết — hệ thống sẽ chỉ định đúng
+            <span class="hl hl-teal">1 phương pháp tối ưu nhất</span> kèm
+            <span class="hl hl-lav">1 quyển sách gốc chuẩn nhất</span> để bắt đầu vững chắc.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Bước 1: Khai báo mục tiêu học tập của bạn</h2>
+          <p class="card-subtitle">Chạm nhanh 1 lĩnh vực mẫu bên dưới hoặc tự nhập ngành nghề và bài toán thực tế.</p>
+
+          <div class="preset-section">
+            <p class="preset-title">Chọn nhanh lĩnh vực mẫu:</p>
+            <div class="preset-list" id="preset-list"></div>
+          </div>
+
+          <form id="router-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="input-field">Ngành nghề / Lĩnh vực</label>
+                <input type="text" id="input-field" placeholder="Ví dụ: Hành chính Nhân sự, Kinh doanh B2B, Tài chính..." autocomplete="off" />
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="input-skill">Kỹ năng / Bài toán cần giải quyết</label>
+                <input type="text" id="input-skill" placeholder="Ví dụ: Đàm phán chốt đơn, giải thích dễ hiểu, nhớ lâu..." autocomplete="off" />
+              </div>
+
+              <div class="form-field form-field--full">
+                <span class="form-label">Quỹ thời gian bạn có mỗi ngày</span>
+                <div class="time-options" id="time-options"></div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary" id="btn-route">🧭 Định tuyến Cần câu tri thức ngay</button>
+              <button type="button" class="btn btn-outline" id="btn-reset-router">Làm mới biểu mẫu</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="router-result-area" aria-live="polite"></div>
+      </section>
+
+      <!-- TAB 2: DEEP-DIVE STUDIO -->
+      <section id="panel-studio" class="tab-panel" role="tabpanel" aria-labelledby="tab-studio">
+        <div class="hero-banner">
+          <div class="hero-eyebrow">🏗️ Xưởng đào sâu 7 tầng — Chuyển hóa thành năng lực thật</div>
+          <h2 class="hero-title">Áp dụng "cần câu" vào quyển sách chuyên ngành của bạn</h2>
+          <p class="hero-desc">
+            Khi đã nắm phương pháp học, hãy nhập <span class="hl hl-butter">tên quyển sách chuyên ngành</span>
+            và <span class="hl hl-rose">vấn đề thực tế trong công việc</span>. Đi lần lượt 7 tầng từ
+            <span class="hl hl-mint">Tiếp nhận</span> đến <span class="hl hl-lav">Kiến tạo</span>,
+            ghi chú tự động lưu bền vững ngay trên thiết bị này.
+          </p>
+        </div>
+
+        <!-- Thanh "Cần câu đang dùng" -->
+        <div class="anchor-strip" id="studio-anchor-strip">
+          <div class="anchor-item">
+            <small>Phương pháp nền tảng (Cần câu)</small>
+            <strong id="anchor-method-name">—</strong>
+          </div>
+          <div class="anchor-item">
+            <small>Quyển sách gốc dạy cách học</small>
+            <strong id="anchor-book-name">—</strong>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm no-print" id="btn-change-anchor">Đổi cần câu</button>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Thông tin quyển sách chuyên ngành &amp; Mức đào sâu</h2>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="studio-book-title">Tên quyển sách chuyên ngành bạn tự chọn</label>
+              <input type="text" id="studio-book-title" placeholder="Ví dụ: SPIN Selling, Financial Intelligence, The Goal..." />
+              <span class="form-hint">Đây là sách chuyên môn lĩnh vực của bạn (khác với 30 sách dạy cách học).</span>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="studio-problem">Vấn đề thực tế cần giải quyết trong công việc</label>
+              <input type="text" id="studio-problem" placeholder="Ví dụ: Tăng tỷ lệ chốt khách B2B, giảm lỗi sản xuất lặp lại..." />
+              <span class="form-hint">Càng cụ thể, câu hỏi soi sâu ở cả 7 tầng càng chạm đúng việc thật.</span>
+            </div>
+          </div>
+
+          <div class="divider-line"></div>
+
+          <div>
+            <span class="form-label">Chọn 1 trong 3 mức đào sâu:</span>
+            <div class="depth-grid" id="depth-grid"></div>
+          </div>
+
+          <div class="btn-row no-print">
+            <button type="button" class="btn btn-primary" id="btn-save-journey">💾 Lưu hành trình vào Hồ sơ</button>
+            <button type="button" class="btn btn-mint" id="btn-export-md">📄 Xuất Markdown (.md)</button>
+            <button type="button" class="btn btn-butter" id="btn-print-pdf">🖨 In / Lưu PDF</button>
+            <button type="button" class="btn btn-outline" id="btn-new-journey">＋ Hành trình mới</button>
+          </div>
+        </div>
+
+        <!-- Thanh tiến độ & Điều hướng nhanh 7 tầng -->
+        <div class="progress-card">
+          <div class="progress-head">
+            <div class="progress-title" id="progress-status-text">Tiến độ hoàn thành: 0 / 7 tầng</div>
+            <div class="progress-percent" id="progress-percent-text">0%</div>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="step-nav no-print" id="step-nav" aria-label="Nhảy nhanh tới từng tầng"></div>
+        </div>
+
+        <div class="layers-stack" id="layers-stack"></div>
+        <div id="complete-banner-area"></div>
+      </section>
+
+      <!-- TAB 3: LIBRARY -->
+      <section id="panel-library" class="tab-panel" role="tabpanel" aria-labelledby="tab-library">
+        <div class="hero-banner">
+          <div class="hero-eyebrow">📚 Kho cần câu chuẩn quốc tế</div>
+          <h2 class="hero-title">Thư viện tra cứu nhanh 30 Sách &amp; 12 Phương pháp học tập</h2>
+          <p class="hero-desc">
+            Toàn bộ danh mục dưới đây là <span class="hl hl-teal">sách và phương pháp dạy cách học</span>
+            được phân thành <span class="hl hl-butter">6 nhóm A → F</span>. Bạn có thể tìm kiếm tức thì,
+            xem nhanh trọng tâm và gán bất kỳ quyển nào làm sách nền tảng cho Xưởng 7 tầng.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="lib-toolbar">
+            <div class="lib-top-row">
+              <div class="lib-search-wrap">
+                <label class="sr-only" for="lib-search">Tìm kiếm sách hoặc phương pháp</label>
+                <input type="search" id="lib-search" placeholder="Tìm theo tên sách, tác giả, phương pháp hoặc từ khóa (có dấu hay không dấu)..." />
+              </div>
+              <div class="mode-switch" role="group" aria-label="Chuyển chế độ thư viện">
+                <button type="button" class="is-active" id="lib-mode-books" data-lib-mode="books">30 Sách nền tảng</button>
+                <button type="button" id="lib-mode-methods" data-lib-mode="methods">12 Phương pháp</button>
+              </div>
+            </div>
+
+            <div class="filter-row" id="lib-filter-row" aria-label="Lọc theo nhóm A đến F"></div>
+          </div>
+
+          <div class="toolbar-inline">
+            <span class="inline-note" id="lib-result-summary">Đang hiển thị 30 quyển sách</span>
+            <span class="count-pill" id="lib-active-anchor">Sách nền tảng hiện tại: Make It Stick</span>
+          </div>
+
+          <div class="lib-grid" id="lib-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: JOURNEYS -->
+      <section id="panel-journeys" class="tab-panel" role="tabpanel" aria-labelledby="tab-journeys">
+        <div class="hero-banner">
+          <div class="hero-eyebrow">🗂️ Lưu trữ cục bộ riêng tư trên thiết bị</div>
+          <h2 class="hero-title">Hồ sơ hành trình học tập đã lưu</h2>
+          <p class="hero-desc">
+            Mọi hành trình được lưu an toàn bằng <span class="hl hl-mint">localStorage</span> ngay trên trình duyệt của bạn,
+            không gửi dữ liệu ra máy chủ. Bạn có thể mở lại để tiếp tục điền, <span class="hl hl-butter">xuất file .md</span>,
+            <span class="hl hl-lav">sao lưu/khôi phục .json</span> hoặc in PDF bất cứ lúc nào.
+          </p>
+        </div>
+
+        <div class="stats-row" id="journeys-stats"></div>
+
+        <div class="card">
+          <div class="toolbar-inline no-print">
+            <h2 class="card-title" style="margin:0;">Danh sách hành trình của bạn</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:0.48rem;">
+              <button type="button" class="btn btn-mint btn-sm" id="btn-backup-json">⬇ Sao lưu (.json)</button>
+              <button type="button" class="btn btn-lav btn-sm" id="btn-restore-json">⬆ Khôi phục (.json)</button>
+              <input type="file" id="input-restore-file" accept=".json,application/json" hidden />
+            </div>
+          </div>
+
+          <div class="journey-list" id="journey-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER (Tuân thủ chính xác mục 6) -->
+    <footer class="app-footer">
+      <div class="footer-line">Biên soạn: Ngân Đỗ</div>
+      <div class="footer-contact">
+        <span>Zalo / SĐT: 0902652225</span>
+        <a href="https://zalo.me/0902652225" target="_blank" rel="noopener">Mở Zalo</a>
+        <button type="button" id="copy-phone-btn" onclick="window.LM360_copyPhone ? window.LM360_copyPhone(this) : navigator.clipboard?.writeText('0902652225')">Copy số</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL: XEM NHANH SÁCH / PHƯƠNG PHÁP -->
+  <div class="modal-backdrop" id="modal-detail" role="dialog" aria-modal="true" aria-labelledby="modal-detail-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-detail-title">Chi tiết</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-detail" aria-label="Đóng">×</button>
+      </div>
+      <div id="modal-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: XEM TÓM TẮT HÀNH TRÌNH -->
+  <div class="modal-backdrop" id="modal-summary" role="dialog" aria-modal="true" aria-labelledby="modal-summary-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-summary-title">Tóm tắt hành trình</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-summary" aria-label="Đóng">×</button>
+      </div>
+      <div id="modal-summary-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHIA SẺ & QR CỤC BỘ -->
+  <div class="modal-backdrop" id="modal-share" role="dialog" aria-modal="true" aria-labelledby="modal-share-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-share-title">📲 Chia sẻ ứng dụng, QR cục bộ &amp; Cài đặt PWA</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-share" aria-label="Đóng">×</button>
+      </div>
+      <p class="inline-note" style="margin-top:0;">
+        Mã QR được tạo <strong>100% cục bộ offline</strong> ngay trong trình duyệt (không gửi dữ liệu ra ngoài). Bạn có thể dán link GitHub Pages riêng nếu xuất bản lại.
+      </p>
+      <div class="form-field">
+        <label class="form-label" for="share-url-input">Đường dẫn chia sẻ (GitHub Pages)</label>
+        <input type="url" id="share-url-input" placeholder="https://..." />
+      </div>
+      <div class="btn-row" style="margin-top:0.75rem;">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-copy-share-url">📋 Copy link</button>
+        <button type="button" class="btn btn-butter btn-sm" id="btn-refresh-qr">🔄 Vẽ lại QR</button>
+        <button type="button" class="btn btn-mint btn-sm" id="btn-download-qr">⬇ Tải ảnh QR (.png)</button>
+        <button type="button" class="btn btn-lav btn-sm" id="btn-install-pwa" style="display:none;">➕ Cài app vào thiết bị</button>
+      </div>
+      <div class="qr-stage">
+        <canvas id="qr-canvas" width="240" height="240" aria-label="Mã QR mở ứng dụng"></canvas>
+        <small id="qr-meta-text" style="margin-top:0.55rem;color:#5A554E;text-align:center;">Quét bằng camera iPhone / Android để mở ngay</small>
+      </div>
+      <div class="pwa-tips">
+        <strong>Mẹo cài nhanh như ứng dụng:</strong><br />
+        • <strong>iPhone / iPad (Safari):</strong> Bấm nút Chia sẻ (□↑) → <em>Thêm vào Màn hình chính</em>.<br />
+        • <strong>Samsung / Android (Chrome):</strong> Bấm Menu (⋮) → <em>Cài đặt ứng dụng</em>.<br />
+        • <strong>MacBook / Windows (Chrome, Edge):</strong> Bấm biểu tượng Cài đặt trên thanh địa chỉ.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./qr.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
