@@ -120,6 +120,73 @@
       .replace(/'/g, "&#39;");
   }
 
+  function renderHelpTip(method) {
+    if (!method) return "";
+    const tipText = method.tooltip || method.summary || "";
+    const tipTitle = `${method.nameEn} — ${method.nameVi}`;
+    return `<button type="button" class="help-tip-btn no-print" data-tip-title="${escapeHtml(tipTitle)}" data-tooltip="${escapeHtml(tipText)}" aria-label="Giải thích nhanh ${escapeHtml(method.nameEn)}">?</button>`;
+  }
+
+  let activeTipAnchor = null;
+  let tipPinned = false;
+  let lastTipOpenTs = 0;
+
+  function showTooltip(anchorEl, pinned) {
+    const pop = document.getElementById("method-tooltip-popover");
+    if (!pop || !anchorEl) return;
+    const text = anchorEl.getAttribute("data-tooltip") || "";
+    const title = anchorEl.getAttribute("data-tip-title") || "";
+    if (!text) return;
+
+    if (activeTipAnchor && activeTipAnchor !== anchorEl) {
+      activeTipAnchor.classList.remove("is-pinned");
+    }
+    activeTipAnchor = anchorEl;
+    tipPinned = Boolean(pinned);
+    lastTipOpenTs = performance.now();
+    anchorEl.classList.toggle("is-pinned", tipPinned);
+
+    pop.innerHTML = `<span class="pop-title">${escapeHtml(title)}</span><span class="pop-body">💡 ${escapeHtml(text)}</span>`;
+    pop.setAttribute("aria-hidden", "false");
+    pop.style.left = "12px";
+    pop.style.top = "12px";
+    pop.classList.add("is-visible");
+
+    const rect = anchorEl.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    const margin = 12;
+    const maxLeft = Math.max(margin, window.innerWidth - popRect.width - margin);
+    let left = rect.left + rect.width / 2 - popRect.width / 2;
+    left = Math.min(maxLeft, Math.max(margin, left));
+
+    let top = rect.top - popRect.height - 10;
+    if (top < margin) {
+      top = rect.bottom + 10;
+    }
+    if (top + popRect.height > window.innerHeight - margin) {
+      top = Math.max(margin, window.innerHeight - popRect.height - margin);
+    }
+
+    pop.style.left = Math.round(left) + "px";
+    pop.style.top = Math.round(top) + "px";
+  }
+
+  function hideTooltip(force) {
+    if (tipPinned && !force) return;
+    const pop = document.getElementById("method-tooltip-popover");
+    if (pop) {
+      pop.classList.remove("is-visible");
+      pop.setAttribute("aria-hidden", "true");
+      pop.style.left = "-9999px";
+      pop.style.top = "-9999px";
+    }
+    if (activeTipAnchor) {
+      activeTipAnchor.classList.remove("is-pinned");
+      activeTipAnchor = null;
+    }
+    tipPinned = false;
+  }
+
   function getMethod(id) {
     return DATA.METHODS.find((m) => m.id === id) || null;
   }
@@ -522,9 +589,13 @@
         <div class="result-split">
           <div class="duo-box duo-box--method">
             <span class="duo-label">1 · Phương pháp học tối ưu</span>
-            <h3>${escapeHtml(res.method.nameEn)}</h3>
+            <div class="duo-title-row">
+              <h3>${escapeHtml(res.method.nameEn)}</h3>
+              ${renderHelpTip(res.method)}
+            </div>
             <p class="duo-sub">${escapeHtml(res.method.nameVi)}</p>
             <p class="duo-desc">${escapeHtml(res.method.summary)}</p>
+            <p class="method-tip-inline">💡 ${escapeHtml(res.method.tooltip || res.method.summary)}</p>
           </div>
 
           <div class="duo-box duo-box--book">
@@ -594,8 +665,14 @@
     const method = getMethod(activeJourney.methodId) || DATA.METHODS[0];
     const book = getBook(activeJourney.foundationBookId) || DATA.BOOKS[0];
 
-    document.getElementById("anchor-method-name").textContent =
-      `${method.nameEn} — ${method.nameVi}`;
+    const anchorMethodEl = document.getElementById("anchor-method-name");
+    if (anchorMethodEl) {
+      anchorMethodEl.innerHTML = `${escapeHtml(method.nameEn)} — ${escapeHtml(method.nameVi)} ${renderHelpTip(method)}`;
+    }
+    const anchorTipEl = document.getElementById("anchor-method-tip");
+    if (anchorTipEl) {
+      anchorTipEl.textContent = `💡 ${method.tooltip || method.summary}`;
+    }
     document.getElementById("anchor-book-name").textContent =
       `${book.titleEn} (${book.titleVi})`;
 
@@ -676,7 +753,7 @@
           <div class="layer-body">
             <div class="layer-guide-grid">
               <div class="guide-block guide-block--method">
-                <strong>Cách dùng ${escapeHtml(method.nameEn)} ở tầng này</strong>
+                <strong class="guide-block-head"><span>Cách dùng ${escapeHtml(method.nameEn)} ở tầng này</span>${renderHelpTip(method)}</strong>
                 ${escapeHtml(methodGuide)}
               </div>
               <div class="guide-block guide-block--exercise">
@@ -934,6 +1011,7 @@
           .map((b) => {
             const tone = groupColor[b.group] || "teal";
             const isSelected = b.id === activeJourney.foundationBookId;
+            const lm = getMethod(b.linkedMethodId);
             return `
               <article class="item-card">
                 <div class="item-head">
@@ -944,6 +1022,7 @@
                 <p class="item-sub">${escapeHtml(b.titleVi)}</p>
                 <p class="item-meta">Tác giả: ${escapeHtml(b.author)}</p>
                 <p class="item-focus"><strong>Trọng tâm:</strong> ${escapeHtml(b.focus)}</p>
+                ${lm ? `<p class="item-meta item-method-row"><span><strong>PP đi kèm:</strong> ${escapeHtml(lm.nameEn)}</span>${renderHelpTip(lm)}</p>` : ""}
                 <div class="item-actions">
                   <button type="button" class="btn btn-outline btn-sm" data-view-book="${b.id}">Xem nhanh</button>
                   <button type="button" class="btn btn-mint btn-sm" data-use-book="${b.id}">Gán làm sách nền tảng</button>
@@ -959,7 +1038,7 @@
         if (!query) return true;
         const b = getBook(m.primaryBookId);
         const hay = normalizeText(
-          `${m.number} ${m.nameEn} ${m.nameVi} ${m.summary} ${m.bestFor.join(" ")} ${b ? b.titleEn + " " + b.titleVi : ""} ${m.keywords.join(" ")}`
+          `${m.number} ${m.nameEn} ${m.nameVi} ${m.summary} ${m.tooltip || ""} ${m.bestFor.join(" ")} ${b ? b.titleEn + " " + b.titleVi : ""} ${m.keywords.join(" ")}`
         );
         return hay.includes(query);
       });
@@ -984,9 +1063,13 @@
                   <span class="pill pill-${pillTone}">Phương pháp #${m.number}</span>
                   ${isSelected ? `<span class="pill pill-butter">★ Đang dùng</span>` : ""}
                 </div>
-                <h3>${escapeHtml(m.nameEn)}</h3>
+                <div class="duo-title-row">
+                  <h3>${escapeHtml(m.nameEn)}</h3>
+                  ${renderHelpTip(m)}
+                </div>
                 <p class="item-sub">${escapeHtml(m.nameVi)}</p>
                 <p class="item-focus">${escapeHtml(m.summary)}</p>
+                <p class="method-tip-inline" style="margin-top:0;">💡 ${escapeHtml(m.tooltip || m.summary)}</p>
                 <p class="item-meta"><strong>Sách gốc gợi ý:</strong> ${b ? escapeHtml(b.titleEn) : "—"}</p>
                 <div class="item-actions">
                   <button type="button" class="btn btn-outline btn-sm" data-view-method="${m.id}">Xem nhanh</button>
@@ -1127,6 +1210,7 @@
       `Phương pháp #${m.number} · ${m.nameEn}`;
     document.getElementById("modal-detail-body").innerHTML = `
       <p style="margin-top:0;"><strong>${escapeHtml(m.nameVi)}</strong> — ${escapeHtml(m.summary)}</p>
+      <div class="method-tip-inline method-tip-inline--modal">💡 ${escapeHtml(m.tooltip || m.summary)}</div>
       <div class="reason-box" style="margin:0.75rem 0;">
         <strong>Phù hợp nhất khi:</strong>
         <ul style="margin:0.35rem 0 0;padding-left:1.2rem;">
@@ -1690,7 +1774,49 @@
       reader.readAsText(file, "utf-8");
     });
 
+    // Tooltip ? popover events (hover, focus, click/touch pin, outside click, Escape, scroll)
+    document.addEventListener("mouseover", (e) => {
+      const btn = e.target.closest(".help-tip-btn");
+      if (btn && !tipPinned) showTooltip(btn, false);
+    });
+    document.addEventListener("mouseout", (e) => {
+      const btn = e.target.closest(".help-tip-btn");
+      if (btn && !tipPinned) hideTooltip(false);
+    });
+    document.addEventListener("focusin", (e) => {
+      const btn = e.target.closest(".help-tip-btn");
+      if (btn && !tipPinned) showTooltip(btn, false);
+    });
+    document.addEventListener("focusout", (e) => {
+      const btn = e.target.closest(".help-tip-btn");
+      if (btn && !tipPinned) hideTooltip(false);
+    });
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".help-tip-btn");
+      if (btn) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (tipPinned && activeTipAnchor === btn) {
+          hideTooltip(true);
+        } else {
+          showTooltip(btn, true);
+        }
+        return;
+      }
+      if (!e.target.closest("#method-tooltip-popover")) {
+        hideTooltip(true);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hideTooltip(true);
+    });
+    window.addEventListener("scroll", () => {
+      if (performance.now() - lastTipOpenTs < 300) return;
+      hideTooltip(true);
+    }, { passive: true });
+
     window.addEventListener("resize", () => {
+      hideTooltip(true);
       if (confettiRafId) resizeConfettiCanvas();
     });
   }
