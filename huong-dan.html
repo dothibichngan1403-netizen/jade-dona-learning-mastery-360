@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hướng dẫn sử dụng — JADE_DoNa LEARNING MASTERY 360°</title>
+  <meta name="theme-color" content="#FAF7F2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --border: #E8DFD1;
+      --ink: #2B2A28;
+      --muted: #5A554E;
+      --teal: #2D7A74;
+      --teal-ink: #175956;
+      --teal-bg: #E2F2F1;
+      --mint-bg: #E6F5EE;
+      --mint-ink: #1B5E44;
+      --butter-bg: #FDF3DC;
+      --butter-ink: #7A500E;
+      --lav-bg: #F3ECFA;
+      --lav-ink: #5A357D;
+      --rose-bg: #FCEEF3;
+      --rose-ink: #842F50;
+      --scale: 1;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: calc(17px * var(--scale)); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 0 0 3rem;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1rem;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .topbar-title {
+      font-weight: 700;
+      color: var(--teal-ink);
+      font-size: 0.98rem;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 1.4rem 1.1rem; }
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EBF8F2 55%, #FDF5E4 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--teal);
+      border-radius: 20px;
+      padding: 1.6rem 1.7rem;
+      margin-bottom: 1.3rem;
+      box-shadow: 0 8px 24px rgba(74, 58, 40, 0.06);
+    }
+    .hero h1 {
+      margin: 0 0 0.4rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.6rem;
+      color: var(--teal-ink);
+      line-height: 1.3;
+    }
+    .hero p { margin: 0; color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.15rem;
+      box-shadow: 0 6px 18px rgba(74, 58, 40, 0.05);
+      scroll-margin-top: 84px;
+    }
+    .card h2 {
+      margin: 0 0 0.65rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--teal-ink);
+      font-size: 1.28rem;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.45rem;
+    }
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.48rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .toc a {
+      display: block;
+      padding: 0.55rem 0.82rem;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--teal-ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .toc a:hover { background: var(--teal-bg); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.65rem;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--teal-bg); color: var(--teal-ink); }
+    .layer-ladder {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+    .layer-step {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 0.85rem;
+      align-items: center;
+      padding: 0.82rem 1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .layer-step .num {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: Georgia, serif;
+      color: var(--teal-ink);
+      font-size: 1.15rem;
+    }
+    .layer-step .out {
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255,255,255,0.85);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .t-mint { background: var(--mint-bg); color: var(--mint-ink); }
+    .t-teal { background: var(--teal-bg); color: var(--teal-ink); }
+    .t-butter { background: var(--butter-bg); color: var(--butter-ink); }
+    .t-lav { background: var(--lav-bg); color: var(--lav-ink); }
+    .t-rose { background: var(--rose-bg); color: var(--rose-ink); }
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.65rem;
+    }
+    .device-box {
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #FDFBF7;
+    }
+    .device-box h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1rem;
+      color: var(--teal-ink);
+    }
+    .device-box ol { margin: 0; padding-left: 1.2rem; font-size: 0.9rem; }
+    .device-box li { margin-bottom: 0.3rem; }
+    .note-box {
+      background: var(--butter-bg);
+      color: var(--butter-ink);
+      border: 1px solid #E8CF96;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+      margin-top: 0.75rem;
+    }
+    @media (max-width: 640px) {
+      .layer-step { grid-template-columns: 44px 1fr; }
+      .layer-step .out { grid-column: 1 / -1; justify-self: start; }
+      .card, .hero { padding: 1.1rem; }
+      table { font-size: 0.84rem; }
+      th, td { padding: 0.55rem; }
+    }
+    @media print {
+      .topbar { display: none; }
+      body { background: #FFFFFF; }
+      .card, .hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">📖 Cẩm nang sử dụng · JADE_DoNa LEARNING MASTERY 360°</div>
+      <div class="btn-group">
+        <button type="button" class="btn" id="btn-dec">A-</button>
+        <button type="button" class="btn" id="btn-inc">A+</button>
+        <button type="button" class="btn" onclick="window.print()">🖨 In hướng dẫn</button>
+        <a class="btn btn-primary" href="./index.html">← Quay lại ứng dụng</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Hướng dẫn sử dụng "Cần câu tri thức" — JADE_DoNa LEARNING MASTERY 360°</h1>
+      <p>Tài liệu HTML độc lập (dùng được cả khi không có mạng). Giúp bạn nhanh chóng chọn đúng phương pháp học, đào sâu bất kỳ quyển sách chuyên ngành nào theo 7 tầng và cài ứng dụng lên mọi thiết bị.</p>
+    </section>
+
+    <section class="card">
+      <h2>Mục lục nhanh</h2>
+      <ul class="toc">
+        <li><a href="#sec-core">1. Triết lý "Đưa đúng cần câu"</a></li>
+        <li><a href="#sec-7layers">2. Sơ đồ Mô hình học tập 7 tầng</a></li>
+        <li><a href="#sec-tabs">3. Hướng dẫn từng bước 4 Tab</a></li>
+        <li><a href="#sec-depth">4. Chọn mức 24h / 7 ngày / 30 ngày</a></li>
+        <li><a href="#sec-pwa">5. Cài đặt app trên điện thoại &amp; máy tính</a></li>
+        <li><a href="#sec-backup">6. Lưu trữ, sao lưu &amp; In PDF</a></li>
+      </ul>
+    </section>
+
+    <section class="card" id="sec-core">
+      <h2>1. Triết lý "Đưa đúng cần câu trước khi đi câu"</h2>
+      <p>Nhiều người mua rất nhiều sách chuyên ngành nhưng đọc xong vẫn mau quên và khó áp dụng. Ứng dụng này tách bạch hoàn toàn hai loại sách:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tiêu chí</th>
+            <th>Sách dạy cách học ("Cần câu")</th>
+            <th>Sách chuyên ngành ("Con cá")</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vai trò</strong></td>
+            <td>Trang bị phương pháp để học nhanh, nhớ sâu, tư duy rõ.</td>
+            <td>Cung cấp kiến thức nghiệp vụ phục vụ trực tiếp công việc.</td>
+          </tr>
+          <tr>
+            <td><strong>Nằm ở đâu?</strong></td>
+            <td>30 sách gốc &amp; 12 phương pháp có sẵn trong <strong>Tab 1 &amp; Tab 3</strong>.</td>
+            <td>Do bạn tự tìm/mua theo ngành nghề và nhập vào <strong>Tab 2</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Thứ tự dùng</strong></td>
+            <td>Chọn và nắm vững <strong>trước</strong> (chỉ cần đúng 1 cặp tối ưu).</td>
+            <td>Đào sâu <strong>sau</strong> bằng hành trình 7 tầng trong Tab 2.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="sec-7layers">
+      <h2>2. Sơ đồ trực quan Mô hình học tập 7 tầng</h2>
+      <p>Mỗi quyển sách chuyên ngành bạn nhập vào Tab 2 sẽ đi từ tầng 1 (biết) lên tầng 7 (tạo ra giá trị mới):</p>
+      <div class="layer-ladder">
+        <div class="layer-step t-mint">
+          <div class="num">1</div>
+          <div><strong>Tiếp nhận</strong><br />Hoạt động: Đọc, nghe, quan sát</div>
+          <span class="out">→ Biết kiến thức</span>
+        </div>
+        <div class="layer-step t-teal">
+          <div class="num">2</div>
+          <div><strong>Thấu hiểu</strong><br />Hoạt động: Phân tích, đặt câu hỏi</div>
+          <span class="out">→ Hiểu bản chất</span>
+        </div>
+        <div class="layer-step t-butter">
+          <div class="num">3</div>
+          <div><strong>Ghi nhớ</strong><br />Hoạt động: Truy xuất, ôn tập (1-3-7-21 ngày)</div>
+          <span class="out">→ Lưu giữ kiến thức</span>
+        </div>
+        <div class="layer-step t-lav">
+          <div class="num">4</div>
+          <div><strong>Kết nối</strong><br />Hoạt động: So sánh, liên hệ, hệ thống hóa</div>
+          <span class="out">→ Hình thành tư duy</span>
+        </div>
+        <div class="layer-step t-mint">
+          <div class="num">5</div>
+          <div><strong>Ứng dụng</strong><br />Hoạt động: Thực hành, giải quyết vấn đề</div>
+          <span class="out">→ Chuyển hóa thành năng lực</span>
+        </div>
+        <div class="layer-step t-rose">
+          <div class="num">6</div>
+          <div><strong>Truyền đạt</strong><br />Hoạt động: Viết, nói, giảng dạy</div>
+          <span class="out">→ Làm chủ kiến thức</span>
+        </div>
+        <div class="layer-step t-butter">
+          <div class="num">7</div>
+          <div><strong>Kiến tạo</strong><br />Hoạt động: Sáng tạo phương pháp và hệ thống</div>
+          <span class="out">→ Tạo ra giá trị mới</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="sec-tabs">
+      <h2>3. Hướng dẫn từng bước 4 phân hệ trong ứng dụng</h2>
+      <ol>
+        <li><strong>Tab 1 — Định tuyến Cần câu:</strong> Chạm nhanh 1 lĩnh vực mẫu (hoặc tự gõ Ngành nghề &amp; Kỹ năng cần giải quyết), chọn quỹ thời gian mỗi ngày rồi bấm <em>Định tuyến Cần câu tri thức ngay</em>. Hệ thống trả về đúng <strong>1 Phương pháp tối ưu nhất + 1 Sách gốc chuẩn nhất</strong> kèm 4 bước luyện tập. Bấm <em>Mang Cần câu này sang Xưởng 7 tầng</em> để chuyển thẳng sang bước 2.</li>
+        <li><strong>Tab 2 — Xưởng đào sâu 7 tầng:</strong> Nhập <em>Tên quyển sách chuyên ngành</em> &amp; <em>Vấn đề thực tế</em>. Ở mỗi tầng đều có hướng dẫn áp dụng phương pháp, bài tập thực hành, 3 câu hỏi soi sâu (có nút <strong>＋ Chèn</strong> đưa thẳng vào ô ghi chú) và ô tự động lưu. Tích chọn hoàn thành hoặc bấm <em>Hoàn thành &amp; Sang Tầng tiếp theo</em> để theo dõi thanh tiến độ %.</li>
+        <li><strong>Tab 3 — Thư viện 30 Sách &amp; 12 PP:</strong> Tra cứu nhanh theo từ khóa (có dấu hay không dấu), lọc Nhóm A → F hoặc chuyển sang xem 12 phương pháp. Bấm <em>Xem nhanh</em> để đọc đúc kết hoặc <em>Gán làm sách nền tảng</em> để thay đổi "cần câu".</li>
+        <li><strong>Tab 4 — Hồ sơ hành trình:</strong> Quản lý tất cả các quyển sách chuyên ngành bạn đã lưu. Có thể <em>Tiếp tục điền</em>, <em>Xem tóm tắt</em>, <em>Xuất .md</em>, <em>In PDF</em> hoặc xóa gọn khi không còn dùng.</li>
+      </ol>
+      <div class="note-box">
+        <strong>Mẹo trải nghiệm dễ đọc:</strong> Trên thanh công cụ đầu trang có nút <strong>A- / A+</strong> giúp phóng to cỡ chữ thoải mái, cùng nút bật/tắt <strong>Pháo hoa pastel</strong> và <strong>Âm thanh dịu</strong> tùy sở thích.
+      </div>
+    </section>
+
+    <section class="card" id="sec-depth">
+      <h2>4. Cách chọn 3 mức đào sâu trong Tab 2</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Mức đào sâu</th>
+            <th>Thời lượng gợi ý</th>
+            <th>Khi nào nên chọn?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nhanh 24h</strong></td>
+            <td>2–3 giờ chia nhỏ</td>
+            <td>Cần giải quyết gấp 1 nút thắt công việc ngay trong ngày mai.</td>
+          </tr>
+          <tr>
+            <td><strong>Tiêu chuẩn 7 ngày</strong></td>
+            <td>45–60 phút/ngày × 7</td>
+            <td>Lộ trình cân bằng nhất: mỗi ngày đi chắc 1 tầng từ 1 → 7.</td>
+          </tr>
+          <tr>
+            <td><strong>Chuyên sâu 30 ngày</strong></td>
+            <td>60+ phút/ngày × 30</td>
+            <td>Đào sâu sách kinh điển, luyện nhiều vòng phản hồi &amp; xây hệ thống riêng.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="sec-pwa">
+      <h2>5. Hướng dẫn cài đặt như ứng dụng (PWA) trên mọi thiết bị</h2>
+      <div class="device-grid">
+        <div class="device-box">
+          <h3>iPhone / iPad (Safari)</h3>
+          <ol>
+            <li>Mở đường dẫn ứng dụng bằng trình duyệt <strong>Safari</strong>.</li>
+            <li>Chạm biểu tượng <strong>Chia sẻ</strong> (ô vuông có mũi tên hướng lên).</li>
+            <li>Cuộn xuống chọn <strong>Thêm vào Màn hình chính</strong> (Add to Home Screen).</li>
+            <li>Bấm <strong>Thêm</strong> ở góc trên bên phải — biểu tượng 360° xuất hiện ngay như app thật!</li>
+          </ol>
+        </div>
+        <div class="device-box">
+          <h3>Samsung / Android (Chrome)</h3>
+          <ol>
+            <li>Mở đường dẫn ứng dụng bằng <strong>Google Chrome</strong>.</li>
+            <li>Bấm nút <strong>Cài app</strong> ngay trong hộp thoại Chia sẻ &amp; QR, hoặc chạm dấu <strong>⋮</strong> ở góc trên bên phải.</li>
+            <li>Chọn <strong>Cài đặt ứng dụng</strong> (Install app) / <strong>Thêm vào màn hình chính</strong>.</li>
+            <li>Xác nhận <strong>Cài đặt</strong>.</li>
+          </ol>
+        </div>
+        <div class="device-box">
+          <h3>MacBook / Windows / PC</h3>
+          <ol>
+            <li>Mở đường dẫn ứng dụng bằng <strong>Chrome</strong> hoặc <strong>Microsoft Edge</strong>.</li>
+            <li>Nhìn bên phải thanh địa chỉ URL, bấm biểu tượng <strong>Cài đặt ứng dụng</strong> (hình màn hình có mũi tên tải xuống).</li>
+            <li>Chọn <strong>Cài đặt</strong> để mở ứng dụng trong cửa sổ độc lập, chạy mượt cả khi mất mạng.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="sec-backup">
+      <h2>6. Quyền riêng tư, Sao lưu dữ liệu &amp; In PDF</h2>
+      <p>Toàn bộ ghi chú và hành trình được lưu cục bộ ngay trên trình duyệt bằng <strong>localStorage</strong> — không yêu cầu tài khoản, không gửi dữ liệu cá nhân lên máy chủ.</p>
+      <ul>
+        <li><strong>Sao lưu / chuyển sang máy khác:</strong> Vào <em>Tab 4 → Sao lưu (.json)</em> để tải file dữ liệu, rồi ở thiết bị mới bấm <em>Khôi phục (.json)</em>.</li>
+        <li><strong>Lưu báo cáo đọc lại hoặc gửi đội nhóm:</strong> Trong Tab 2 hoặc Tab 4, bấm <em>Xuất Markdown (.md)</em> hoặc <em>In / Lưu PDF</em>.</li>
+        <li><strong>Chia sẻ bằng mã QR:</strong> Bấm nút <em>Chia sẻ &amp; QR</em> ở góc trên cùng để lấy mã QR quét offline ngay bằng điện thoại.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var scale = 1;
+      function apply() {
+        scale = Math.max(0.9, Math.min(1.35, Number(scale.toFixed(2))));
+        document.documentElement.style.setProperty("--scale", String(scale));
+      }
+      document.getElementById("btn-dec").addEventListener("click", function () { scale -= 0.08; apply(); });
+      document.getElementById("btn-inc").addEventListener("click", function () { scale += 0.08; apply(); });
+    })();
+  </script>
+</body>
+</html>
