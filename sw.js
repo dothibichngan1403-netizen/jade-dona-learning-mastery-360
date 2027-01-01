@@ -2,7 +2,7 @@
    JADE_DoNa LEARNING MASTERY 360° — Service Worker (Offline PWA)
    Tất cả đường dẫn tương đối ./ để chạy chuẩn trên GitHub Pages & localhost
    ========================================================================== */
-const CACHE_NAME = "lm360-v3.0.0";
+const CACHE_NAME = "lm360-v3.1.0";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
